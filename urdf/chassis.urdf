@@ -1,0 +1,405 @@
+<?xml version="1.0"?>
+<robot name="chassis_bot">
+
+  <material name="grey">
+    <color rgba="0.7 0.7 0.72 1"/>
+  </material>
+
+  <material name="black">
+    <color rgba="0.1 0.1 0.1 1"/>
+  </material>
+
+  <material name="steel">
+    <color rgba="0.55 0.58 0.62 1"/>
+  </material>
+
+  <!-- BASE FOOTPRINT -->
+
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.07"/>
+  </joint>
+
+  <!-- MAIN CHASSIS -->
+
+  <link name="base_link">
+
+    <visual>
+      <geometry>
+        <mesh filename="package://chassis_description/meshes/chassis.stl"/>
+      </geometry>
+      <material name="grey"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <mesh filename="package://chassis_description/meshes/chassis.stl"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="15"/>
+      <inertia ixx="0.2125" ixy="0" ixz="0"
+               iyy="0.4625" iyz="0" izz="0.65"/>
+    </inertial>
+
+  </link>
+
+  <!-- REAR AXLE -->
+
+  <link name="rear_axle">
+
+    <visual>
+      <geometry>
+        <mesh filename="package://chassis_description/meshes/axle_rear.stl"/>
+      </geometry>
+      <material name="steel"/>
+    </visual>
+
+    <collision>
+      <origin rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.0125" length="0.49"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.008457" ixy="0" ixz="0"
+               iyy="0.000039" iyz="0" izz="0.008457"/>
+    </inertial>
+
+  </link>
+
+  <joint name="rear_axle_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rear_axle"/>
+    <origin xyz="-0.2 0 0"/>
+  </joint>
+
+  <!-- REAR LEFT WHEEL -->
+
+  <link name="rear_left_wheel">
+
+    <visual>
+      <geometry>
+        <mesh filename="package://chassis_description/meshes/wheel.stl"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <!-- sphere collision: a point contact like a real tyre. Cylinder contacts
+         in Gazebo scrub and grab the floor, so the robot could not turn -->
+    <collision>
+      <geometry>
+        <sphere radius="0.07"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0.001433" ixy="0" ixz="0"
+               iyy="0.002450" iyz="0" izz="0.001433"/>
+    </inertial>
+
+  </link>
+
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="rear_axle"/>
+    <child link="rear_left_wheel"/>
+    <origin xyz="0 0.22 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.01" friction="0.01"/>
+  </joint>
+
+  <!-- REAR RIGHT WHEEL -->
+
+  <link name="rear_right_wheel">
+
+    <visual>
+      <geometry>
+        <mesh filename="package://chassis_description/meshes/wheel.stl"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <!-- sphere collision: a point contact like a real tyre. Cylinder contacts
+         in Gazebo scrub and grab the floor, so the robot could not turn -->
+    <collision>
+      <geometry>
+        <sphere radius="0.07"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0.001433" ixy="0" ixz="0"
+               iyy="0.002450" iyz="0" izz="0.001433"/>
+    </inertial>
+
+  </link>
+
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="rear_axle"/>
+    <child link="rear_right_wheel"/>
+    <origin xyz="0 -0.22 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.01" friction="0.01"/>
+  </joint>
+
+  <!-- FRONT AXLE -->
+
+  <link name="front_axle">
+
+    <visual>
+      <geometry>
+        <mesh filename="package://chassis_description/meshes/axle_front.stl"/>
+      </geometry>
+      <material name="steel"/>
+    </visual>
+
+    <collision>
+      <origin rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.0125" length="0.4"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.008457" ixy="0" ixz="0"
+               iyy="0.000039" iyz="0" izz="0.008457"/>
+    </inertial>
+
+  </link>
+
+  <joint name="front_axle_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_axle"/>
+    <origin xyz="0.2 0 0"/>
+  </joint>
+
+  <!-- FRONT LEFT WHEEL -->
+
+  <link name="front_left_wheel">
+
+    <visual>
+      <geometry>
+        <mesh filename="package://chassis_description/meshes/wheel.stl"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <!-- sphere collision: a point contact like a real tyre. Cylinder contacts
+         in Gazebo scrub and grab the floor, so the robot could not turn -->
+    <collision>
+      <geometry>
+        <sphere radius="0.07"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0.001433" ixy="0" ixz="0"
+               iyy="0.002450" iyz="0" izz="0.001433"/>
+    </inertial>
+
+  </link>
+
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="front_axle"/>
+    <child link="front_left_wheel"/>
+    <origin xyz="0 0.175 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.01" friction="0.01"/>
+  </joint>
+
+  <!-- FRONT RIGHT WHEEL -->
+
+  <link name="front_right_wheel">
+
+    <visual>
+      <geometry>
+        <mesh filename="package://chassis_description/meshes/wheel.stl"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <!-- sphere collision: a point contact like a real tyre. Cylinder contacts
+         in Gazebo scrub and grab the floor, so the robot could not turn -->
+    <collision>
+      <geometry>
+        <sphere radius="0.07"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0.001433" ixy="0" ixz="0"
+               iyy="0.002450" iyz="0" izz="0.001433"/>
+    </inertial>
+
+  </link>
+
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="front_axle"/>
+    <child link="front_right_wheel"/>
+    <origin xyz="0 -0.175 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.01" friction="0.01"/>
+  </joint>
+
+  <!-- 2D LIDAR (for mapping) - sits on top of the chassis, 0.17 m above ground -->
+
+  <material name="lidar_blue">
+    <color rgba="0.1 0.2 0.45 1"/>
+  </material>
+
+  <link name="lidar_link">
+
+    <visual>
+      <geometry>
+        <cylinder radius="0.035" length="0.05"/>
+      </geometry>
+      <material name="lidar_blue"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <cylinder radius="0.035" length="0.05"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0.15"/>
+      <inertia ixx="0.000077" ixy="0" ixz="0"
+               iyy="0.000077" iyz="0" izz="0.000092"/>
+    </inertial>
+
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.12 0 0.10" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <topic>/scan</topic>
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+      <update_rate>10</update_rate>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </vertical>
+        </scan>
+        <range>
+          <min>0.15</min>
+          <max>12.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+  <!-- GAZEBO HARMONIC DIFFERENTIAL DRIVE (skid steer, 4 wheels) -->
+
+  <gazebo>
+
+    <plugin filename="gz-sim-diff-drive-system"
+            name="gz::sim::systems::DiffDrive">
+
+      <left_joint>front_left_wheel_joint</left_joint>
+      <left_joint>rear_left_wheel_joint</left_joint>
+
+      <right_joint>front_right_wheel_joint</right_joint>
+      <right_joint>rear_right_wheel_joint</right_joint>
+
+      <!-- effective track width for skid steer (wheels slip when turning).
+           Real track is ~0.40 m; 0.50 m makes the robot turn at the rate
+           Nav2 asks for (measured 90-104 % in Gazebo). -->
+      <wheel_separation>0.50</wheel_separation>
+      <wheel_radius>0.07</wheel_radius>
+
+      <max_linear_acceleration>1.5</max_linear_acceleration>
+      <max_angular_acceleration>3.0</max_angular_acceleration>
+
+      <topic>/cmd_vel</topic>
+
+      <!-- Wheel odometry is NOT used: skid steer slips sideways when it turns,
+           so wheel-based heading drifts and SLAM/AMCL maps come out crooked.
+           These topics are not bridged to ROS; the OdometryPublisher below
+           provides /odom and the odom -> base_footprint TF instead. -->
+      <odom_topic>/model/chassis_bot/wheel_odom</odom_topic>
+      <tf_topic>/model/chassis_bot/wheel_tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+
+      <odom_publish_frequency>30</odom_publish_frequency>
+
+    </plugin>
+
+  </gazebo>
+
+  <!-- ODOMETRY: exact robot pose from Gazebo -> /odom and /tf (odom -> base_footprint).
+       odom frame = Gazebo world frame, so map/RViz coordinates match Gazebo's.
+       For a more realistic test add e.g. <gaussian_noise>0.01</gaussian_noise>. -->
+
+  <gazebo>
+    <plugin filename="gz-sim-odometry-publisher-system"
+            name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <odom_publish_frequency>30</odom_publish_frequency>
+      <dimensions>2</dimensions>
+    </plugin>
+  </gazebo>
+
+  <!-- Wheel joint states -> /joint_states (so RViz can show the wheels) -->
+
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+      <joint_name>front_left_wheel_joint</joint_name>
+      <joint_name>front_right_wheel_joint</joint_name>
+      <joint_name>rear_left_wheel_joint</joint_name>
+      <joint_name>rear_right_wheel_joint</joint_name>
+    </plugin>
+  </gazebo>
+
+  <!-- Wheel grip.
+       This robot's wheelbase (0.40 m) is the same as its track width (0.40 m),
+       so with equal grip in every direction a 4-wheel skid steer CANNOT turn:
+       the turning force from the wheels exactly equals the sideways friction.
+       Real skid-steer tyres slide sideways more easily than they roll, so:
+         fdir1 = wheel axle (sideways), mu1 = 0.12 sideways, mu2 = 1.0 rolling -->
+  <gazebo reference="front_left_wheel"><mu1>0.12</mu1><mu2>1.0</mu2><fdir1>0 1 0</fdir1></gazebo>
+  <gazebo reference="front_right_wheel"><mu1>0.12</mu1><mu2>1.0</mu2><fdir1>0 1 0</fdir1></gazebo>
+  <gazebo reference="rear_left_wheel"><mu1>0.12</mu1><mu2>1.0</mu2><fdir1>0 1 0</fdir1></gazebo>
+  <gazebo reference="rear_right_wheel"><mu1>0.12</mu1><mu2>1.0</mu2><fdir1>0 1 0</fdir1></gazebo>
+
+</robot>
